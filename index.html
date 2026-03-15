@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💌 Un mensaje para ti</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+font-family:Poppins;
+background:linear-gradient(135deg,#ffd6e7,#fff3f8);
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+overflow-x:hidden;
+}
+
+/* PANTALLAS */
+
+.screen{
+display:none;
+width:100%;
+max-width:500px;
+animation:fade .6s ease;
+}
+
+.active{
+display:block;
+}
+
+@keyframes fade{
+from{opacity:0; transform:scale(.95);}
+to{opacity:1; transform:scale(1);}
+}
+
+/* TITULOS */
+
+h2{
+font-size:22px;
+margin-bottom:25px;
+}
+
+/* SOBRE */
+
+.envelope{
+width:70vw;
+max-width:240px;
+height:45vw;
+max-height:160px;
+background:#ff4f81;
+position:relative;
+margin:auto;
+border-radius:8px;
+cursor:pointer;
+box-shadow:0 6px 15px rgba(0,0,0,.15);
+}
+
+.envelope:before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:0;
+height:0;
+border-left:35vw solid transparent;
+border-right:35vw solid transparent;
+border-top:22vw solid #ff7aa3;
+max-width:240px;
+transform-origin:top;
+transition:.5s;
+}
+
+.envelope.open:before{
+transform:rotateX(180deg);
+}
+
+/* CARTA */
+
+.card{
+background:white;
+border-radius:12px;
+padding:22px;
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+text-align:left;
+width:100%;
+margin-top:20px;
+}
+
+.card h3{
+font-family:"Dancing Script";
+font-size:28px;
+margin-top:0;
+}
+
+.card p{
+font-family:"Dancing Script";
+font-size:20px;
+line-height:1.6;
+margin-bottom:15px;
+}
+
+/* BOTON */
+
+button{
+margin-top:20px;
+padding:12px 22px;
+border:none;
+background:#ff4f81;
+color:white;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+}
+
+/* CORAZONES */
+
+.heart{
+position:fixed;
+font-size:22px;
+pointer-events:none;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+
+0%{
+transform:translateY(-50px);
+opacity:1;
+}
+
+100%{
+transform:translateY(110vh);
+opacity:0;
+}
+
+}
+
+/* AJUSTES EXTRA PARA CELULARES PEQUEÑOS */
+
+@media (max-width:400px){
+
+h2{
+font-size:20px;
+}
+
+.card p{
+font-size:19px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="screen active" id="s1">
+<h2>Te llegó un mensaje 💌</h2>
+<button onclick="next(2)">Abrir mensaje</button>
+</div>
+
+<div class="screen" id="s2">
+
+<h2>Presiona el sobre</h2>
+
+<div class="envelope" id="env" onclick="openLetter()"></div>
+
+<div id="letter" style="display:none">
+
+<div class="card">
+
+<h3>Holiii bonita 💗</h3>
+
+<p>
+No sé muy bien cómo empezar esta carta, pero sentí que necesitaba escribirte lo que a veces no me animo a decirte en persona.
+Desde que te conocí algo en mí cambió.
+</p>
+
+<p>
+Eres muy importante para mí y estoy muy orgulloso de ti y de lo linda que siempre te miras.
+</p>
+
+<p>
+Quiero que recuerdes que no estás sola. Siempre estaré aquí para apoyarte, animarte y sacarte una sonrisa cuando lo necesites.
+</p>
+
+<p>
+Y sabes algo bonito: los pingüinos eligen a una sola persona para toda su vida.
+Así que yo seré tu pingüinito y estare para ti siempre 💗
+</p>
+
+<p>
+Con mucho cariño 
+Para ti bonita💗
+</p>
+
+</div>
+
+<button onclick="next(1)">Regresar</button>
+
+</div>
+
+</div>
+
+<script>
+
+function next(n){
+document.querySelector(".active").classList.remove("active")
+document.getElementById("s"+n).classList.add("active")
+}
+
+function openLetter(){
+
+document.getElementById("env").classList.add("open")
+
+setTimeout(()=>{
+document.getElementById("letter").style.display="block"
+createHearts()
+},400)
+
+}
+
+function createHearts(){
+
+for(let i=0;i<40;i++){
+
+let heart=document.createElement("div")
+heart.className="heart"
+
+heart.innerHTML=["💗","💖","💓","❤️"][Math.floor(Math.random()*4)]
+
+heart.style.left=Math.random()*100+"vw"
+heart.style.animationDuration=(Math.random()*3+2)+"s"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>heart.remove(),5000)
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
